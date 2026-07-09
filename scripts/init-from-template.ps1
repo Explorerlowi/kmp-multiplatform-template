@@ -78,14 +78,22 @@ function Copy-Template {
     }
 
     Write-Step "Copy template to $Destination"
-    $excludeDirs = @(".git", ".gradle", ".idea", ".kotlin", "build", "Pods", "DerivedData")
+    # Template-only scaffolding: keep AGENTS.md, skip README/CHECKLIST/scripts
+    $excludeDirs = @(
+        ".git", ".gradle", ".idea", ".kotlin", "build", "Pods", "DerivedData", "scripts"
+    )
+    $excludeFiles = @(
+        "local.properties",
+        "keystore.properties",
+        "README.md",
+        "CHECKLIST-BEFORE-NEW-PROJECT.md"
+    )
     New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 
     Get-ChildItem -Path $Source -Force | ForEach-Object {
         $name = $_.Name
         if ($excludeDirs -contains $name) { return }
-        if ($name -eq "local.properties") { return }
-        if ($name -eq "keystore.properties") { return }
+        if ($excludeFiles -contains $name) { return }
 
         $dest = Join-Path $Destination $name
         if ($_.PSIsContainer) {
@@ -233,7 +241,7 @@ function Show-Summary([string]$Root) {
     Write-Host "  2. cd `"$Root`""
     Write-Host "  3. .\gradlew :androidApp:assembleDebug"
     Write-Host "  4. .\gradlew :desktopApp:run"
-    Write-Host "  5. Follow CHECKLIST-BEFORE-NEW-PROJECT.md for icons, env, Login sample"
+    Write-Host "  5. See template CHECKLIST-BEFORE-NEW-PROJECT.md for icons, env, Login sample"
     Write-Host ""
 }
 

@@ -20,6 +20,7 @@
 ```
 
 脚本会：复制模板到新目录 → 替换文本 → 重命名 `com/example/myapp` 目录树。  
+复制时**会带上** `AGENTS.md` / `.cursor/rules`；**不会拷贝** `README.md`、`CHECKLIST-BEFORE-NEW-PROJECT.md`、`scripts/`（这些仅留在模板仓库）。  
 完成后仍需按本文后续章节处理图标、SDK、多环境、Login 示例取舍等。
 
 ---

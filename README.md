@@ -63,6 +63,8 @@ open iosApp.xcworkspace
 
 可选参数：`-OutputDir`、`-Homepage`、`-RemoveLoginSample`、`-InPlace`（直接改当前目录，慎用）。
 
+生成的项目会保留 `AGENTS.md` 与 Cursor 规则；不会拷贝本仓库的 `README.md`、`CHECKLIST-BEFORE-NEW-PROJECT.md`、`scripts/`。
+
 然后按 [CHECKLIST-BEFORE-NEW-PROJECT.md](CHECKLIST-BEFORE-NEW-PROJECT.md) 处理图标、多环境、签名等剩余事项。
 
 ## 开发规范
