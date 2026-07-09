@@ -50,11 +50,24 @@ open iosApp.xcworkspace
 
 ## 开新项目
 
-请按 [CHECKLIST-BEFORE-NEW-PROJECT.md](CHECKLIST-BEFORE-NEW-PROJECT.md) 完成包名、应用名、图标、环境与示例代码处理。
+推荐用脚本从模板复制并改名（Windows PowerShell）：
+
+```powershell
+.\scripts\init-from-template.ps1 `
+  -PackageName com.acme.todo `
+  -ProjectName TodoApp `
+  -AppName "Todo" `
+  -AppNameZh "待办" `
+  -InitGit
+```
+
+可选参数：`-OutputDir`、`-Homepage`、`-RemoveLoginSample`、`-InPlace`（直接改当前目录，慎用）。
+
+然后按 [CHECKLIST-BEFORE-NEW-PROJECT.md](CHECKLIST-BEFORE-NEW-PROJECT.md) 处理图标、多环境、签名等剩余事项。
 
 ## 开发规范
 
-- Cursor / Agent：见 [AGENTS.md](AGENTS.md) 与 `.cursor/rules/KMP-Development-Specifications.mdc`
+- Cursor / Agent：见 [AGENTS.md](AGENTS.md) 与 `.cursor/rules/kmp.mdc`
 - 签名：复制 `keystore.properties.example` → `keystore.properties`（勿提交）
 
 ## 示例功能

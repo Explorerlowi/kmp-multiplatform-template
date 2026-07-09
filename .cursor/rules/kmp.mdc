@@ -1,5 +1,5 @@
 ---
-inclusion: always
+alwaysApply: true
 ---
 # 项目开发规范（Kotlin Multiplatform App）
 
@@ -597,5 +597,39 @@ fun FullScreenEditScreen(
   * 禁止使用 Navigation 组件跳转到全屏编辑界面（会导致页面栈管理复杂化）；
   * 禁止使用 Dialog 或 BottomSheet 实现全屏编辑（无法获得正确的全屏体验）；
   * 禁止在动画过程中允许用户交互（可能导致状态不一致）。
+
+---
+
+### 7. 选择器组件交互规范（Android Compose）
+
+对于表单中的选择器组件，需要区分两种类型并采用不同的交互方式：
+
+* **只读展示标签（Read-only Tags）**
+
+  * 用于纯展示属性信息，不可交互；
+  * 使用 `Surface` + `Text` 组合，不添加 `clickable` 修饰符；
+
+* **可选择标签（Selectable Tags/Chips）**
+
+  * 用于表单中的单选/多选场景；
+  * **必须禁用涟漪效果（Ripple Effect）**，仅通过颜色/边框变化反馈选中状态；
+  * 使用以下方式禁用涟漪：
+
+```kotlin
+Surface(
+    modifier = Modifier.clickable(
+        onClick = onClick,
+        indication = null,  // 禁用涟漪效果
+        interactionSource = remember { MutableInteractionSource() }
+    ),
+    // ...
+)
+```
+
+* **设计原则**
+
+  * 选择器组件通过 **视觉状态变化**（背景色、边框、阴影）反馈选中状态，而非点击动效；
+  * 涟漪效果仅用于明确的「按钮」类组件（如提交按钮、导航按钮）；
+  * 保持选择器组件的轻量感，避免过度的交互反馈干扰用户操作。
 
 ---

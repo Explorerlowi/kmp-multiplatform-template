@@ -6,6 +6,24 @@
 
 ---
 
+## 零、一键初始化（推荐）
+
+标识类改名（包名、项目名、应用名、源码目录）可用脚本自动完成：
+
+```powershell
+.\scripts\init-from-template.ps1 `
+  -PackageName com.acme.todo `
+  -ProjectName TodoApp `
+  -AppName "Todo" `
+  -AppNameZh "待办" `
+  -InitGit
+```
+
+脚本会：复制模板到新目录 → 替换文本 → 重命名 `com/example/myapp` 目录树。  
+完成后仍需按本文后续章节处理图标、SDK、多环境、Login 示例取舍等。
+
+---
+
 ## 一、项目与应用标识
 
 ### 1. 确定并统一包名
@@ -160,7 +178,7 @@
 
 ### 13. 文档与规范
 
-- 将 `.cursor/rules/KMP-Development-Specifications.mdc` 保留为项目开发规范，新成员入职或协作时统一阅读。
+- 将 `AGENTS.md` 与 `.cursor/rules/kmp.mdc` 保留为项目开发规范，新成员入职或协作时统一阅读。
 - **删除本文件**（`CHECKLIST-BEFORE-NEW-PROJECT.md`），它是模板专用的，新项目不再需要。
 - 若团队有额外约定（分支策略、CI、Code Review），在 README 或 CONTRIBUTING 中说明。
 
